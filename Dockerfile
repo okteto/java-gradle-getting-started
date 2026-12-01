@@ -1,4 +1,4 @@
-FROM eclipse-temurin:25.0.5_8-jdk-resolute AS dev
+FROM eclipse-temurin:25.0.5.1_2-jdk-resolute AS dev
 
 WORKDIR /usr/src/app
 COPY . .
@@ -9,7 +9,7 @@ COPY . .
 RUN --mount=type=cache,target=/root/.gradle \
     ./gradlew --no-daemon assemble
 
-FROM eclipse-temurin:25.0.5_8-jre-resolute AS prod
+FROM eclipse-temurin:25.0.5.1_2-jre-resolute AS prod
 
 COPY --from=dev /usr/src/app/build/libs/helloworld.jar /usr/local/lib/hello-world.jar
 CMD ["java", "-jar", "/usr/local/lib/hello-world.jar"]
